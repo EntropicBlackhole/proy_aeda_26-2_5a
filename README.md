@@ -34,13 +34,16 @@ rf06: pasar todos los benchmarks
 
 ## formato de archivo
 
-cada linea contendra un par de numeros reales separdos por un espacio
-esto denota las coordenadas de una isla
+cada linea contendra cuatro numeros reales separdos por un espacio
+el primer numero denota la coordenada x de la isla
+el segundo numero denota la coordenada y de la isla
+el tercer numero denota el radio medio de la isla
+el cuarto numero denota el factor de terreno de la isla
 ```
--4.0 -3.0
--2.0 0.0
-3.0 7.5
-4.0 -1.5
+-4.0 -3.0 2.0 1.2
+-2.0 0.0 2.0 1.0
+3.0 7.5 1.0 1.5
+4.0 -1.5 4.0 2.5
 ```
 
 en este ejemplo tenemos 4 islas, cada una en un cuadrante
