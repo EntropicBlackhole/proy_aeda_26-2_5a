@@ -1,5 +1,5 @@
 #include "raylib.h"
-#include "types.h"
+#include "../include/types.h"
 
 #define RENDER_W 800
 #define RENDER_H 600
