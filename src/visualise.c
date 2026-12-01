@@ -299,22 +299,15 @@ void drawArchipelago(Data* data) {
     }
 
     if (cur->after == NULL) {
-        HistoryNode* it = root.after;
-        while (it != NULL) {
-          if (it->status == 1) {
-            DrawLineEx((Vector2){it->current.orig->x + RENDER_W / 2.0f,
-                                 it->current.orig->y + RENDER_H / 2.0f},
-                       (Vector2){it->current.dest->x + RENDER_W / 2.0f,
-                                 it->current.dest->y + RENDER_H / 2.0f},
-                       8.0f, DARKBROWN);
-            total_len += it->current.length;
-          }
-          if (it == cur) break;
-          it = it->after;
-        }
+      if (cur->status == 1) {
+        DrawLineEx((Vector2){cur->current.orig->x + RENDER_W / 2.0f,
+                             cur->current.orig->y + RENDER_H / 2.0f},
+                   (Vector2){cur->current.dest->x + RENDER_W / 2.0f,
+                             cur->current.dest->y + RENDER_H / 2.0f},
+                   8.0f, DARKBROWN);
+        total_len += cur->current.length;
+      }
     }
-
-
 
     // draw history
     // for (int i = 0; i < data->b; i++) {
