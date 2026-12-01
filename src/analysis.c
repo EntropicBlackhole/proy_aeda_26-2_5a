@@ -3,8 +3,12 @@
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 
 int prim(Data *data, HistoryNode *root, int animateAll) {
+
+	// clock
+	clock_t start = clock();
 
 	Island *reached[data->i];
 
@@ -83,12 +87,19 @@ int prim(Data *data, HistoryNode *root, int animateAll) {
 		connected++;
 	}
 
+	clock_t end = clock();
+	double time_taken = ((double)(end - start)) / CLOCKS_PER_SEC;
+    
+  printf("prim se demoro %f segundos de tiempo de cpu\n", time_taken);
+
 	return steps;
 }
 
 int kruskal(Data* data, HistoryNode* root, int animateAll) {
-	int n = data->i;
-	int e = data->b;
+	// clock
+  clock_t start = clock();
+  int n = data->i;
+  int e = data->b;
   int c = 0;
 	Bridge* sortedEdges[e];
 	// Bridge* output;
@@ -236,6 +247,11 @@ int kruskal(Data* data, HistoryNode* root, int animateAll) {
 		}
 		// printf("%f\n", sortedEdges[i]->length);
 	}
+
+	clock_t end = clock();
+	double time_taken = ((double)(end - start)) / CLOCKS_PER_SEC;
+    
+  printf("kruskal se demoro %f segundos de tiempo de cpu\n", time_taken);
 
 	return out;
 }
