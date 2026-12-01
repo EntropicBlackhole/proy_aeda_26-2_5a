@@ -25,7 +25,7 @@
     Island* orig;
     Island* dest;
     float length;
-    int banned;
+    unsigned int banned : 1;
   } Bridge;
 
   typedef struct Data {
@@ -34,6 +34,10 @@
     int i, b;
   } Data;
 
+  /*
+    Doubly-linked list that acts as a timeline of an algorithm's edge spanning
+    across a graph.
+  */
   typedef struct HistoryNode {
     Bridge current;
     int status;

@@ -47,10 +47,12 @@ int main(int argc, char** argv) {
     for (int j = i + 1; j < data.i; j++) {
       float dx = (data.islands[i].x - data.islands[j].x);
       float dy = (data.islands[i].y - data.islands[j].y);
-      data.bridges[data.b++] = (Bridge){.orig = &(data.islands[i]),
-                                        .dest = &(data.islands[j]),
-                                        .length = sqrt(dx * dx + dy * dy),
-                                        .banned = 0};
+      data.bridges[data.b++] = (Bridge){
+        .orig = &(data.islands[i]),
+        .dest = &(data.islands[j]),
+        .length = sqrt(dx * dx + dy * dy),
+        .banned = 0
+      };
     }
   }
 

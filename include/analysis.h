@@ -9,6 +9,6 @@
 /* retorna cantidad de aristas entre los nodos, y retorna via output el mst */
 int kruskal(Data* data, HistoryNode* root);
 
-int prim(Island* nodes, Bridge* edges, int n, int e, Bridge* output);
+int prim(Data* data, HistoryNode* root);
 
 #endif
