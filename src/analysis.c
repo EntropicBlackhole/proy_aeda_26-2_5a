@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-int prim(Data *data, HistoryNode *root) {
+int prim(Data *data, HistoryNode *root, int animateAll) {
 
 	Island *reached[data->i];
 
@@ -42,16 +42,18 @@ int prim(Data *data, HistoryNode *root) {
 
 				if (is_loop) continue;
 
-				current = malloc(sizeof(HistoryNode));
-				current->before = tail;
-				current->after = NULL;
-				current->current = data->bridges[i];
-				current->status = 3;
-        current->comparisons = ++c;
+				if (animateAll) {
+					current = malloc(sizeof(HistoryNode));
+					current->before = tail;
+					current->after = NULL;
+					current->current = data->bridges[i];
+					current->status = 3;
+					current->comparisons = ++c;
+					
+					tail->after = current;
+					tail = current;
+				}
 				steps++;
-
-				tail->after = current;
-				tail = current;
         float length = data->bridges[i].length * (data->bridges[i].orig->terrain_cost + data->bridges[i].dest->terrain_cost)/2.0f;
 				if (minimal_cost == -1 || minimal_cost > length) {
 					minimal_cost = length;
@@ -84,7 +86,7 @@ int prim(Data *data, HistoryNode *root) {
 	return steps;
 }
 
-int kruskal(Data* data, HistoryNode* root) {
+int kruskal(Data* data, HistoryNode* root, int animateAll) {
 	int n = data->i;
 	int e = data->b;
   int c = 0;
@@ -139,7 +141,8 @@ int kruskal(Data* data, HistoryNode* root) {
 		// 1 is accepted
 		// 3 is reviewing (current bridge)
 		// 4 is traversing (tracing parents of current bridge)
-		current = malloc(sizeof(HistoryNode));
+		if (animateAll) {
+			current = malloc(sizeof(HistoryNode));
 		current->before = tail;
 		current->after = NULL;
 		current->current = *sortedEdges[i];
@@ -147,6 +150,7 @@ int kruskal(Data* data, HistoryNode* root) {
     current->comparisons = tail->comparisons;
 		tail->after = current;
 		tail = current;
+		}
 
 		for (int j = 0; j < n; j++)
 			if (nodeList[j] == sortedEdges[i]->orig) {
@@ -163,7 +167,7 @@ int kruskal(Data* data, HistoryNode* root) {
 		for (;;) {
 			idx = parent[originIdx];
 			if (idx == originIdx) break;
-
+			if (animateAll) {
 			current = malloc(sizeof(HistoryNode));
 			current->before = tail;
 			current->after = NULL;
@@ -173,12 +177,15 @@ int kruskal(Data* data, HistoryNode* root) {
       current->comparisons = ++c;
 			tail->after = current;
 			tail = current;
+			}
 
 			originIdx = idx;
 		}
 		for (;;) {
 			idx = parent[destIdx];
 			if (idx == destIdx) break;
+
+			if (animateAll) {
 
 			current = malloc(sizeof(HistoryNode));
 			current->before = tail;
@@ -189,11 +196,13 @@ int kruskal(Data* data, HistoryNode* root) {
       current->comparisons = ++c;
 			tail->after = current;
 			tail = current;
-
+			}
 			destIdx = idx;
 		}
 		
 		if (originIdx == destIdx) {
+			if (animateAll) {
+
 			current = malloc(sizeof(HistoryNode));
 			current->before = tail;
 			current->after = NULL;
@@ -202,6 +211,7 @@ int kruskal(Data* data, HistoryNode* root) {
       current->comparisons = ++c;
 			tail->after = current;
 			tail = current;
+			}
 
 			continue;
 		}
@@ -210,6 +220,7 @@ int kruskal(Data* data, HistoryNode* root) {
 
 		else {
 			parent[destIdx] = originIdx;
+			// if (animateAll) {
 
 			current = malloc(sizeof(HistoryNode));
 			current->before = tail;
@@ -219,6 +230,7 @@ int kruskal(Data* data, HistoryNode* root) {
       current->comparisons = ++c;
 			tail->after = current;
 			tail = current;
+			// }
 			out++;
 			if (out == n - 1) break;
 		}

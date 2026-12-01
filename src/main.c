@@ -9,6 +9,7 @@
 #include "raylib.h"
 
 int main(int argc, char** argv) {
+  printf("C standard version: %ld\n", __STDC_VERSION__);
   SetTraceLogLevel(LOG_NONE);
 
   FILE* file;

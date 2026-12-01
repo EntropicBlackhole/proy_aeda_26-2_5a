@@ -188,12 +188,21 @@ void drawArchipelago(Data* data) {
   float timer = 0.0f;
   float delay = 0.00f;
   int draw_web = 1;
+  int animateAll = 1;
 
-  prim(data, &root);
+  prim(data, &root, animateAll);
   HistoryNode* cur = &root;
 
   while (!WindowShouldClose()) {
     // keyboard
+    if (IsKeyPressed(KEY_D)) {
+      animateAll = !animateAll;
+      if (algorithm)
+        prim(data, cur, animateAll);
+      else
+        kruskal(data, cur, animateAll);
+      cur = cur;
+    }
     if (IsKeyPressed(KEY_W)) {
       draw_web = !draw_web;
     }
@@ -203,9 +212,9 @@ void drawArchipelago(Data* data) {
       root.before = NULL;
       root.after = NULL;
       root.status = -1;
-      if (algorithm) prim(data, &root);
+      if (algorithm) prim(data, &root, animateAll);
       else
-        kruskal(data, &root);
+        kruskal(data, &root, animateAll);
       cur = &root;
       timer = 0.0f;
     }
@@ -345,10 +354,11 @@ void drawArchipelago(Data* data) {
       }
 
       DrawText((algorithm ? "Prim's algorithm" : "Kruskal's algorithm"), 20, 14, 16, WHITE);
-      DrawText(TextFormat("comparaciones: %d", cur->comparisons), 20, 34, 16, WHITE);
+      if (animateAll) DrawText(TextFormat("comparaciones: %d", cur->comparisons), 20, 34, 16, WHITE);
       DrawText(st, RENDER_W / 2 - 4*(int)strlen(st), 14, 16, st_col);
       DrawText(TextFormat("Costo: %.1f", total_len), 680, 14, 16, WHITE);
       DrawText(TextFormat("Delay: %.2fs", delay), 680, 34, 16, WHITE);
+      DrawText(TextFormat("Debug: %d", animateAll), 680, 54, 16, WHITE);
 
       EndDrawing();
     }
