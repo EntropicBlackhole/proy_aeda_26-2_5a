@@ -13,6 +13,7 @@ int prim(Data *data, HistoryNode *root) {
 
 	reached[0] = &data->islands[0];
 	int connected = 1;
+  int c = 0;
 
 	HistoryNode *tail = root;
 	HistoryNode *current;
@@ -46,13 +47,14 @@ int prim(Data *data, HistoryNode *root) {
 				current->after = NULL;
 				current->current = data->bridges[i];
 				current->status = 3;
+        current->comparisons = ++c;
 				steps++;
 
 				tail->after = current;
 				tail = current;
-
-				if (minimal_cost == -1 || minimal_cost > data->bridges[i].length) {
-					minimal_cost = data->bridges[i].length;
+        float length = data->bridges[i].length * (data->bridges[i].orig->terrain_cost + data->bridges[i].dest->terrain_cost)/2.0f;
+				if (minimal_cost == -1 || minimal_cost > length) {
+					minimal_cost = length;
 
 					best = &data->bridges[i];
 					reaches = (data->bridges[i].orig == reached[l]) ? data->bridges[i].dest : data->bridges[i].orig;
@@ -70,6 +72,7 @@ int prim(Data *data, HistoryNode *root) {
 		current->after = NULL;
 		current->current = *best;
 		current->status = 1;
+    current->comparisons = tail->comparisons;
 		steps++;
 
 		tail->after = current;
@@ -84,6 +87,7 @@ int prim(Data *data, HistoryNode *root) {
 int kruskal(Data* data, HistoryNode* root) {
 	int n = data->i;
 	int e = data->b;
+  int c = 0;
 	Bridge* sortedEdges[e];
 	// Bridge* output;
 	int parent[n];
@@ -116,7 +120,7 @@ int kruskal(Data* data, HistoryNode* root) {
 
 		for (int i = 0; i < e; i++) {
 			if ((i + 1 != e) &&
-				(sortedEdges[i]->length > sortedEdges[i + 1]->length)) {
+				(sortedEdges[i]->length*(sortedEdges[i]->orig->terrain_cost+sortedEdges[i]->dest->terrain_cost)/2.0f > sortedEdges[i + 1]->length*(sortedEdges[i+1]->orig->terrain_cost+sortedEdges[i+1]->dest->terrain_cost)/2.0f)) {
 				notSorted = 1;
 				Bridge* temp = sortedEdges[i];
 				sortedEdges[i] = sortedEdges[i + 1];
@@ -140,6 +144,7 @@ int kruskal(Data* data, HistoryNode* root) {
 		current->after = NULL;
 		current->current = *sortedEdges[i];
 		current->status = 3;
+    current->comparisons = tail->comparisons;
 		tail->after = current;
 		tail = current;
 
@@ -165,7 +170,7 @@ int kruskal(Data* data, HistoryNode* root) {
 			current->current =
 				(Bridge){.orig = nodeList[idx], .dest = nodeList[originIdx]};
 			current->status = 4;
-
+      current->comparisons = ++c;
 			tail->after = current;
 			tail = current;
 
@@ -181,6 +186,7 @@ int kruskal(Data* data, HistoryNode* root) {
 			current->current = // si se q estoy creando un nuevo puente pero no voy agregar un for loop aca dentro solo para buscar un puntero
 				(Bridge){.orig = nodeList[idx], .dest = nodeList[destIdx]};
 			current->status = 4;
+      current->comparisons = ++c;
 			tail->after = current;
 			tail = current;
 
@@ -193,6 +199,7 @@ int kruskal(Data* data, HistoryNode* root) {
 			current->after = NULL;
 			current->current = *sortedEdges[i];
 			current->status = 0;
+      current->comparisons = ++c;
 			tail->after = current;
 			tail = current;
 
@@ -209,6 +216,7 @@ int kruskal(Data* data, HistoryNode* root) {
 			current->after = NULL;
 			current->current = *sortedEdges[i];
 			current->status = 1;
+      current->comparisons = ++c;
 			tail->after = current;
 			tail = current;
 			out++;

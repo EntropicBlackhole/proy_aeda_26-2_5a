@@ -41,6 +41,7 @@
   typedef struct HistoryNode {
     Bridge current;
     int status;
+    int comparisons;
     struct HistoryNode* before;
     struct HistoryNode* after;
   } HistoryNode;
