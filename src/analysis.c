@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-int prim(Data *data, HistoryNode *root, int animateAll) {
+double prim(Data *data, HistoryNode *root, int animateAll) {
 
 	// clock
 	clock_t start = clock();
@@ -90,12 +90,12 @@ int prim(Data *data, HistoryNode *root, int animateAll) {
 	clock_t end = clock();
 	double time_taken = ((double)(end - start)) / CLOCKS_PER_SEC;
     
-  printf("prim se demoro %f segundos de tiempo de cpu\n", time_taken);
+  printf("prim se demoro %f segundos de tiempo de cpu con %d vertices\n", time_taken, data->i);
 
-	return steps;
+	return time_taken;
 }
 
-int kruskal(Data* data, HistoryNode* root, int animateAll) {
+double kruskal(Data* data, HistoryNode* root, int animateAll) {
 	// clock
   clock_t start = clock();
   int n = data->i;
@@ -251,7 +251,7 @@ int kruskal(Data* data, HistoryNode* root, int animateAll) {
 	clock_t end = clock();
 	double time_taken = ((double)(end - start)) / CLOCKS_PER_SEC;
     
-  printf("kruskal se demoro %f segundos de tiempo de cpu\n", time_taken);
+  printf("kruskal se demoro %f segundos de tiempo de cpu con %d vertices\n", time_taken, data->i);
 
-	return out;
+	return time_taken;
 }

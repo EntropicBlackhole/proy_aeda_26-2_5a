@@ -7,8 +7,8 @@
 #include "types.h"
 
 /* retorna cantidad de aristas entre los nodos, y retorna via output el mst */
-int kruskal(Data* data, HistoryNode* root, int animateAll);
+double kruskal(Data* data, HistoryNode* root, int animateAll);
 
-int prim(Data* data, HistoryNode* root, int animateAll);
+double prim(Data* data, HistoryNode* root, int animateAll);
 
 #endif
