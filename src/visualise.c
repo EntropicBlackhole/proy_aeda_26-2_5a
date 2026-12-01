@@ -276,7 +276,10 @@ void drawArchipelago(Data* data) {
                      (Vector2){it->current.dest->x + RENDER_W / 2.0f,
                                it->current.dest->y + RENDER_H / 2.0f},
                      8.0f, DARKBROWN);
-          total_len += it->current.length;
+          total_len += it->current.length *
+                       (it->current.orig->terrain_cost +
+                        it->current.dest->terrain_cost) /
+                       2.0f;
         }
         if (it == cur) break;
         it = it->after;
@@ -305,7 +308,6 @@ void drawArchipelago(Data* data) {
                    (Vector2){cur->current.dest->x + RENDER_W / 2.0f,
                              cur->current.dest->y + RENDER_H / 2.0f},
                    8.0f, DARKBROWN);
-        total_len += cur->current.length;
       }
     }
 
