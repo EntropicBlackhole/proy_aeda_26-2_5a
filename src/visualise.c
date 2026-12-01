@@ -222,6 +222,14 @@ void drawArchipelago(Data* data) {
       playing = 0;
       if (cur->before != NULL) cur = cur->before;
     }
+    if (IsKeyPressed(KEY_PERIOD)) {
+      playing = 0;
+      if (cur->after != NULL) cur = cur->after;
+    }
+    if (IsKeyPressed(KEY_COMMA)) {
+      playing = 0;
+      if (cur->before != NULL) cur = cur->before;
+    }
     if (IsKeyPressed(KEY_R)) {
       playing = 0;
       cur = &root;
@@ -260,21 +268,6 @@ void drawArchipelago(Data* data) {
     // highlight status of bridge
 
     if (cur != &root) {
-      Vector2 a = {cur->current.orig->x + RENDER_W / 2.0f,
-                   cur->current.orig->y + RENDER_H / 2.0f};
-      Vector2 b = {cur->current.dest->x + RENDER_W / 2.0f,
-                   cur->current.dest->y + RENDER_H / 2.0f};
-      if (cur->status == 3)
-        DrawLineEx(a, b, 8.0f, GOLD);
-      else if (cur->status == 0)
-        DrawLineEx(a, b, 8.0f, RED);
-      else if (cur->status == 4)
-        DrawLineEx(a, b, 4.0f, BLUE);
-      else if (cur->status == 1)
-        DrawLineEx(a, b, 9.0f, DARKGREEN);
-    }
-
-    if (cur != &root) {
       HistoryNode* it = root.after;
       while (it != NULL) {
         if (it->status == 1) {
@@ -289,6 +282,23 @@ void drawArchipelago(Data* data) {
         it = it->after;
       }
     }
+    
+    if (cur != &root) {
+      Vector2 a = {cur->current.orig->x + RENDER_W / 2.0f,
+                   cur->current.orig->y + RENDER_H / 2.0f};
+      Vector2 b = {cur->current.dest->x + RENDER_W / 2.0f,
+                   cur->current.dest->y + RENDER_H / 2.0f};
+      if (cur->status == 3)
+        DrawLineEx(a, b, 8.0f, GOLD);
+      else if (cur->status == 0)
+        DrawLineEx(a, b, 8.0f, RED);
+      else if (cur->status == 4)
+        DrawLineEx(a, b, 4.0f, BLUE);
+      else if (cur->status == 1)
+        DrawLineEx(a, b, 9.0f, DARKGREEN);
+    }
+
+
 
     // draw history
     // for (int i = 0; i < data->b; i++) {
