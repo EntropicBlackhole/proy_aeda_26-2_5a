@@ -25,35 +25,42 @@ int prim(Data *data, HistoryNode *root) {
 		float minimal_cost = -1;
 
 		// find cheapest available edge
-		for (int i = 0; i < data->b; i++) {
+		for (int l = 0; l < connected; l++) for (int i = 0; i < data->b; i++) {
 
 			if (data->bridges[i].banned) continue;
 
-			// check if any of the reached islands are in the bridge
-			for (int j = 0; j < connected; j++) {
 
-				if (data->bridges[i].orig == reached[j] || data->bridges[i].dest == reached[j]) {
+			if (data->bridges[i].orig == reached[l] || data->bridges[i].dest == reached[l]) {
 
-					current = malloc(sizeof(HistoryNode));
-					current->before = tail;
-					current->after = NULL;
-					current->current = data->bridges[i];
-					current->status = 3;
-					steps++;
-
-					tail->after = current;
-					tail = current;
-
-					if (minimal_cost == -1 || minimal_cost > data->bridges[i].length) {
-						minimal_cost = data->bridges[i].length;
-
-						best = &data->bridges[i];
-						reaches = (data->bridges[i].orig == reached[j]) ? data->bridges[i].dest : data->bridges[i].orig;
-						from = (data->bridges[i].orig == reached[j]) ? data->bridges[i].orig : data->bridges[i].dest;
+				int is_loop = 0;
+				for (int r = 0; r < connected; r++) {
+					if (((data->bridges[i].orig == reached[l]) ? data->bridges[i].dest : data->bridges[i].orig) == reached[r]) {
+						is_loop = 1;
+						break;
 					}
-					
-					break;
 				}
+
+				if (is_loop) continue;
+
+				current = malloc(sizeof(HistoryNode));
+				current->before = tail;
+				current->after = NULL;
+				current->current = data->bridges[i];
+				current->status = 3;
+				steps++;
+
+				tail->after = current;
+				tail = current;
+
+				if (minimal_cost == -1 || minimal_cost > data->bridges[i].length) {
+					minimal_cost = data->bridges[i].length;
+
+					best = &data->bridges[i];
+					reaches = (data->bridges[i].orig == reached[l]) ? data->bridges[i].dest : data->bridges[i].orig;
+					from = (data->bridges[i].orig == reached[l]) ? data->bridges[i].orig : data->bridges[i].dest;
+				}
+				
+				continue;
 			}
 		}
 
@@ -72,12 +79,12 @@ int prim(Data *data, HistoryNode *root) {
 		tail = current;
 
 		// forbid all bridges including this node (this also includes the found bridge)
-		for (int i = 0; i < data->b; i++) for (int j = 0; j < connected; j++) {
-			if (data->bridges[i].orig == from || data->bridges[i].dest == from) {
-				data->bridges[i].banned = 1;
-				break;
-			}
-		}
+		// for (int i = 0; i < data->b; i++) for (int j = 0; j < connected; j++) {
+		// 	if (data->bridges[i].orig == from || data->bridges[i].dest == from) {
+		// 		data->bridges[i].banned = 1;
+		// 		break;
+		// 	}
+		// }
 
 		connected++;
 	}

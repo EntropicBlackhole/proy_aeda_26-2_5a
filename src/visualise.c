@@ -25,7 +25,7 @@ void drawArchipelago(Data* data) {
   int algorithm = 0;  // 0 = kruskal, 1 = prim
   int playing = 1;
   float timer = 0.0f;
-  float delay = 0.35f;
+  float delay = 0.05f;
 
   prim(data, &root);
   HistoryNode* cur = &root;
