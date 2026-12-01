@@ -78,21 +78,7 @@ void drawArchipelago(Data* data) {
 
     float total_len = 0.0f;
 
-    if (cur != &root) {
-      HistoryNode* it = root.after;
-      while (it != NULL) {
-        if (it->status == 1) {
-          DrawLineEx((Vector2){it->current.orig->x + RENDER_W / 2.0f,
-                               it->current.orig->y + RENDER_H / 2.0f},
-                     (Vector2){it->current.dest->x + RENDER_W / 2.0f,
-                               it->current.dest->y + RENDER_H / 2.0f},
-                     8.0f, DARKBROWN);
-          total_len += it->current.length;
-        }
-        if (it == cur) break;
-        it = it->after;
-      }
-    }
+
 
     // highlight status of bridge
 
@@ -109,6 +95,22 @@ void drawArchipelago(Data* data) {
         DrawLineEx(a, b, 4.0f, BLUE);
       else if (cur->status == 1)
         DrawLineEx(a, b, 9.0f, GREEN);
+    }
+
+    if (cur != &root) {
+      HistoryNode* it = root.after;
+      while (it != NULL) {
+        if (it->status == 1) {
+          DrawLineEx((Vector2){it->current.orig->x + RENDER_W / 2.0f,
+                               it->current.orig->y + RENDER_H / 2.0f},
+                     (Vector2){it->current.dest->x + RENDER_W / 2.0f,
+                               it->current.dest->y + RENDER_H / 2.0f},
+                     8.0f, DARKBROWN);
+          total_len += it->current.length;
+        }
+        if (it == cur) break;
+        it = it->after;
+      }
     }
 
     // draw history
