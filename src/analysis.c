@@ -7,7 +7,6 @@
 int prim(Data *data, HistoryNode *root) {
 
 	Island *reached[data->i];
-	Bridge *bridges[data->i - 1];
 
 	// start at any node
 	int steps = 0;
@@ -20,7 +19,7 @@ int prim(Data *data, HistoryNode *root) {
 
 	while (connected < data->i) {
 
-		Island *reaches, *from;
+		Island *reaches;
 		Bridge *best;
 		float minimal_cost = -1;
 
@@ -57,7 +56,6 @@ int prim(Data *data, HistoryNode *root) {
 
 					best = &data->bridges[i];
 					reaches = (data->bridges[i].orig == reached[l]) ? data->bridges[i].dest : data->bridges[i].orig;
-					from = (data->bridges[i].orig == reached[l]) ? data->bridges[i].orig : data->bridges[i].dest;
 				}
 				
 				continue;
@@ -66,7 +64,6 @@ int prim(Data *data, HistoryNode *root) {
 
 		// add bridge to set
 		reached[connected] = reaches;
-		bridges[connected - 1] = best;
 
 		current = malloc(sizeof(HistoryNode));
 		current->before = tail;
@@ -77,14 +74,6 @@ int prim(Data *data, HistoryNode *root) {
 
 		tail->after = current;
 		tail = current;
-
-		// forbid all bridges including this node (this also includes the found bridge)
-		// for (int i = 0; i < data->b; i++) for (int j = 0; j < connected; j++) {
-		// 	if (data->bridges[i].orig == from || data->bridges[i].dest == from) {
-		// 		data->bridges[i].banned = 1;
-		// 		break;
-		// 	}
-		// }
 
 		connected++;
 	}
