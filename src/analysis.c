@@ -41,6 +41,9 @@ int prim(Data *data, HistoryNode *root) {
 					current->status = 3;
 					steps++;
 
+					tail->after = current;
+					tail = current;
+
 					if (minimal_cost == -1 || minimal_cost > data->bridges[i].length) {
 						minimal_cost = data->bridges[i].length;
 
@@ -64,6 +67,9 @@ int prim(Data *data, HistoryNode *root) {
 		current->current = *best;
 		current->status = 1;
 		steps++;
+
+		tail->after = current;
+		tail = current;
 
 		// forbid all bridges including this node (this also includes the found bridge)
 		for (int i = 0; i < data->b; i++) for (int j = 0; j < connected; j++) {
